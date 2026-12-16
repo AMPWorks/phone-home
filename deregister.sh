@@ -1,4 +1,7 @@
 #!/usr/bin/env bash
+# SPDX-FileCopyrightText: 2026 AMP Works, LLC
+# SPDX-License-Identifier: Apache-2.0
+
 # deregister.sh — remove this tmux session from the phone-home relay.
 # Run from inside the pane, or pass --pane/--label. Loopback /v1/deregister.
 #
@@ -17,7 +20,7 @@ while [[ $# -gt 0 ]]; do
     --pane) pane="$2"; shift 2 ;;
     --socket) socket="$2"; shift 2 ;;
     --label) label="$2"; shift 2 ;;
-    -h|--help) sed -n '2,10p' "$0"; exit 0 ;;
+    -h|--help) sed -n '5,13p' "$0"; exit 0 ;;
     *) echo "deregister.sh: unknown arg $1" >&2; exit 2 ;;
   esac
 done

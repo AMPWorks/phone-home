@@ -1,4 +1,7 @@
 #!/usr/bin/env bash
+# SPDX-FileCopyrightText: 2026 AMP Works, LLC
+# SPDX-License-Identifier: Apache-2.0
+
 #
 # make-claude-shortcut.sh
 #
@@ -29,7 +32,7 @@ BRANCH=""
 PROMPT=""
 OUTDIR="."
 
-usage() { sed -n '2,30p' "$0" | sed 's/^# \{0,1\}//'; exit "${1:-0}"; }
+usage() { sed -n '5,33p' "$0" | sed 's/^# \{0,1\}//'; exit "${1:-0}"; }
 
 # minimal RFC-3986 encoder for query values (encodes / and spaces, etc.)
 urlencode() {

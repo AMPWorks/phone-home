@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 AMP Works, LLC
+# SPDX-License-Identifier: Apache-2.0
+
 """Unit + loopback-integration tests for phone_home.py. Stdlib only (py3.9).
 
 The tmux layer is mocked, so these run anywhere (no real tmux/sessions needed).
