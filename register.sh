@@ -43,7 +43,7 @@ while [[ $# -gt 0 ]]; do
     --socket) socket="$2"; shift 2 ;;
     --repo) repo="$2"; shift 2 ;;
     --force) force="true"; shift ;;
-    -h|--help) sed -n '5,23p' "$0"; exit 0 ;;
+    -h|--help) sed -n '5,28p' "$0"; exit 0 ;;
     *) echo "register.sh: unknown arg $1" >&2; exit 2 ;;
   esac
 done

@@ -627,7 +627,9 @@ class TestScriptHelp(unittest.TestCase):
     def test_help_prints_only_the_header_comment(self):
         """--help prints a fixed line range of the script; fail if it drifts."""
         root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-        for name in ("register.sh", "deregister.sh", "make-claude-shortcut.sh"):
+        # Text from the Flags lines (none in the last script), so a short range fails too.
+        for name, flag in (("register.sh", "--force"), ("deregister.sh", "--label L"),
+                           ("make-claude-shortcut.sh", "")):
             with self.subTest(script=name), tempfile.TemporaryDirectory() as home:
                 r = subprocess.run(["bash", os.path.join(root, name), "--help"],
                                    env=dict(os.environ, HOME=home), stdout=subprocess.PIPE,
@@ -637,6 +639,7 @@ class TestScriptHelp(unittest.TestCase):
                 self.assertTrue(lines and name in lines[0], r.stdout)
                 self.assertNotIn("SPDX-", r.stdout)
                 self.assertNotRegex(r.stdout, r"(?m)^set -")
+                self.assertIn(flag, r.stdout)
 
 
 if __name__ == "__main__":
