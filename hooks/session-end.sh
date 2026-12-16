@@ -1,4 +1,7 @@
 #!/usr/bin/env bash
+# SPDX-FileCopyrightText: 2026 AMP Works, LLC
+# SPDX-License-Identifier: Apache-2.0
+
 # phone-home SessionEnd / Stop hook — deregisters this session from the relay.
 # Best-effort (won't fire on kill -9; the relay's liveness sweep covers that).
 # Wire it ASYNC in settings.json (SessionEnd, or Stop if SessionEnd is absent):

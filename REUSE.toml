@@ -1,0 +1,9 @@
+version = 1
+
+# BEGIN copyright-audit (managed; edit .copyright.toml, then run apply)
+[[annotations]]
+path = ["*.md", "**/*.md", "*.json", "**/*.json", "*.gitignore", "**/*.gitignore", "NOTICE"]
+precedence = "closest"
+SPDX-FileCopyrightText = "2026 AMP Works, LLC"
+SPDX-License-Identifier = "Apache-2.0"
+# END copyright-audit
