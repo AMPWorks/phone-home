@@ -20,7 +20,7 @@ while [[ $# -gt 0 ]]; do
     --pane) pane="$2"; shift 2 ;;
     --socket) socket="$2"; shift 2 ;;
     --label) label="$2"; shift 2 ;;
-    -h|--help) sed -n '5,13p' "$0"; exit 0 ;;
+    -h|--help) sed -n '5,12p' "$0"; exit 0 ;;
     *) echo "deregister.sh: unknown arg $1" >&2; exit 2 ;;
   esac
 done

@@ -8,9 +8,12 @@
 # The tool lives in the claude-skills checkout; COPYRIGHT_AUDIT overrides its path.
 # Prints SKIP and passes when the tool or a Python >= 3.11 is missing.
 set -euo pipefail
-cd "$(dirname "$0")/.."
 
 TOOL="${COPYRIGHT_AUDIT:-$HOME/src/claude-skills/bin/copyright-audit.py}"
+# A relative override is relative to the caller's directory, so resolve it before the cd.
+case "$TOOL" in /*) ;; *) TOOL="$PWD/$TOOL" ;; esac
+cd "$(dirname "$0")/.."
+
 if [ ! -f "$TOOL" ]; then
   echo "SKIP: copyright-audit.py not found at $TOOL"
   exit 0
@@ -29,6 +32,6 @@ if out="$("$PY" "$TOOL" check --repo . 2>&1)"; then
   printf '%s\n' "$out"
 else
   printf '%s\n' "$out" >&2
-  echo "fix: $PY $TOOL apply --repo ." >&2
+  echo "if headers or REUSE.toml are out of date: $PY $TOOL apply --repo ." >&2
   exit 1
 fi

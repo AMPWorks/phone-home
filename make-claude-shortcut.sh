@@ -32,7 +32,7 @@ BRANCH=""
 PROMPT=""
 OUTDIR="."
 
-usage() { sed -n '5,33p' "$0" | sed 's/^# \{0,1\}//'; exit "${1:-0}"; }
+usage() { sed -n '5,23p' "$0" | sed 's/^# \{0,1\}//'; exit "${1:-0}"; }
 
 # minimal RFC-3986 encoder for query values (encodes / and spaces, etc.)
 urlencode() {
