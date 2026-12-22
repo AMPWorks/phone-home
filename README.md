@@ -200,4 +200,8 @@ a breaking change takes a new version served next to the old until clients migra
 
 ## License
 
-See [LICENSE](LICENSE).
+Apache-2.0, see [LICENSE](LICENSE) and [NOTICE](NOTICE). Copyright 2026 AMP Works, LLC.
+
+Every code file starts with two SPDX lines: `copyright-audit.py apply` (from the
+claude-skills checkout) adds them to new files, `bash tests/check_copyright.sh` checks
+them before a push, and CI runs `reuse lint`.

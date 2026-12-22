@@ -1,4 +1,7 @@
 #!/usr/bin/env bash
+# SPDX-FileCopyrightText: 2026 AMP Works, LLC
+# SPDX-License-Identifier: Apache-2.0
+
 # phone-home SessionStart hook — registers this Claude session with the local
 # relay so the phone can route dictation to it, with the correct viewer URL.
 #

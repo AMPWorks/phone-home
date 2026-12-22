@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 AMP Works, LLC
+# SPDX-License-Identifier: Apache-2.0
+
 """Unit + loopback-integration tests for phone_home.py. Stdlib only (py3.9).
 
 The tmux layer is mocked, so these run anywhere (no real tmux/sessions needed).
@@ -7,6 +10,7 @@ Run: python3 -m unittest discover -s tests   (or: python3 tests/test_phone_home.
 import http.client
 import json
 import os
+import subprocess
 import sys
 import tempfile
 import threading
@@ -617,6 +621,25 @@ class TestHTTP(unittest.TestCase):
         st, _ = self._post("/v1/register", {"register_secret": "REG", "label": "r", "tmux_socket": "/s",
                             "pane_id": "%1", "viewer_url": "v", "future_field": "x"})
         self.assertEqual(st, 200)  # additive/forward-compatible
+
+
+class TestScriptHelp(unittest.TestCase):
+    def test_help_prints_only_the_header_comment(self):
+        """--help prints a fixed line range of the script; fail if it drifts."""
+        root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        # Text from the Flags lines (none in the last script), so a short range fails too.
+        for name, flag in (("register.sh", "--force"), ("deregister.sh", "--label L"),
+                           ("make-claude-shortcut.sh", "")):
+            with self.subTest(script=name), tempfile.TemporaryDirectory() as home:
+                r = subprocess.run(["bash", os.path.join(root, name), "--help"],
+                                   env=dict(os.environ, HOME=home), stdout=subprocess.PIPE,
+                                   stderr=subprocess.STDOUT, universal_newlines=True, timeout=30)
+                self.assertEqual(r.returncode, 0, r.stdout)
+                lines = [ln for ln in r.stdout.splitlines() if ln.strip("# ")]
+                self.assertTrue(lines and name in lines[0], r.stdout)
+                self.assertNotIn("SPDX-", r.stdout)
+                self.assertNotRegex(r.stdout, r"(?m)^set -")
+                self.assertIn(flag, r.stdout)
 
 
 if __name__ == "__main__":

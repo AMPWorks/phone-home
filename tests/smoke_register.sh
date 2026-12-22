@@ -1,4 +1,7 @@
 #!/usr/bin/env bash
+# SPDX-FileCopyrightText: 2026 AMP Works, LLC
+# SPDX-License-Identifier: Apache-2.0
+
 # Functional smoke: start the relay, register a throwaway tmux session via
 # register.sh, confirm it appears in /v1/sessions, deregister, confirm it's gone.
 # Needs: python3, tmux, curl. Run from the repo root: bash tests/smoke_register.sh

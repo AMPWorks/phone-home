@@ -1,4 +1,7 @@
 #!/usr/bin/env bash
+# SPDX-FileCopyrightText: 2026 AMP Works, LLC
+# SPDX-License-Identifier: Apache-2.0
+
 # install.sh — idempotent installer for the phone-home relay (macOS / launchd).
 # Deploys the relay + scripts, provisions secrets in the macOS Keychain, and
 # installs + loads a per-user LaunchAgent. Re-running is always safe.
