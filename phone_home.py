@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 AMP Works, LLC
+# SPDX-License-Identifier: Apache-2.0
+
 """phone-home — self-hosted relay: dictated text -> a registered local tmux
 Claude Code session -> 302 redirect to that session's viewer.
 

@@ -1,4 +1,7 @@
 #!/usr/bin/env bash
+# SPDX-FileCopyrightText: 2026 AMP Works, LLC
+# SPDX-License-Identifier: Apache-2.0
+
 # cloudflare-setup.sh — expose the loopback relay at a public hostname via a
 # Cloudflare Tunnel. ONLY /v1/say + /v1/sessions are routed publicly; /v1/register
 # + /v1/deregister are NOT routed (loopback-only, defense-in-depth over the relay's

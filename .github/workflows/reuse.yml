@@ -1,0 +1,21 @@
+# SPDX-FileCopyrightText: 2026 AMP Works, LLC
+# SPDX-License-Identifier: Apache-2.0
+
+# Every file must carry copyright and licence information (reuse.software).
+# The exact owner string is checked locally: tests/check_copyright.sh.
+name: REUSE
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: pipx run --spec 'reuse[charset-normalizer]==6.3.0' reuse lint

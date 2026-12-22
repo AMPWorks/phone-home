@@ -1,0 +1,7 @@
+# SPDX-FileCopyrightText: 2026 AMP Works, LLC
+# SPDX-License-Identifier: Apache-2.0
+
+owner = "AMP Works, LLC"
+year = "2026"
+license = "Apache-2.0"
+annotate = ["NOTICE"]

@@ -129,3 +129,27 @@ The meta-lesson: the parts that broke were all at the boundary with systems the
 test harness mocks away — the iOS app's URL handling, the live TUI's exact glyphs,
 and Shortcuts' URL building. The relay logic was sound; the integration seams were
 where the assumptions were wrong.
+
+## 2026-12-16 — Copyright notice, SPDX headers and two checkers
+
+The published copies named no copyright owner: `LICENSE` is the stock Apache-2.0 text
+and no file had a header. The owner line (`Copyright 2026 AMP Works, LLC`) now lives in
+a new `NOTICE`, not in an edited `LICENSE`. The `[yyyy] [name of copyright owner]` line
+in the licence is its own template for file headers, an unmodified `LICENSE` keeps
+GitHub's licence detection working, and Apache-2.0 §4(d) makes redistributors keep
+`NOTICE`. Every code file has the two SPDX lines; files that take no header (Markdown,
+JSON, `.gitignore`, `NOTICE`) are covered by `REUSE.toml`, and `LICENSES/Apache-2.0.txt`
+is the copy of the licence the REUSE specification requires.
+
+Two checkers, because neither covers everything. CI runs `reuse lint` (pinned, through
+`pipx`, no third-party action): it fails on a file with no copyright or licence
+information, but accepts any owner name. `tests/check_copyright.sh` checks the exact
+owner string and licence id, but only where claude-skills is checked out, so it is a
+habit before pushing, not a gate. Its tool, `copyright-audit.py`, is not copied here:
+it is all-rights-reserved code and this repo is public. The script prints `SKIP:` and
+passes when the tool is missing.
+
+Copyright registration: decided not to file now. The three-month window after first
+publication (June 2026) has passed, so a filing today would not bring statutory damages
+or fees for infringement that began before it, and this change adds notices, not new
+code. Revisit at the next release that adds code.
